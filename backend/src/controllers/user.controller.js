@@ -1,7 +1,7 @@
-import usermodel from "../model/usermodel";
+import usermodel from "../model/user.model";
 
 
-const login= async (req,res) => {
+const register= async (req,res) => {
     try {
         const {name,email,password}= req.body()
         if(!name || !email || !password){
@@ -9,11 +9,15 @@ const login= async (req,res) => {
                 message:'enter all credentials'
             })
         }
-        if(password.length<6){
-            return res.status(201).json({
-                message:"password bada kar chutiye "
-            })
-        }
+
+
+        const isEmailExist= new usermodel.findOne({email})
+
+        if(isEmailExist)return res.status(300).json({
+            message:"user is exited "
+        })
+
+        
 
     } catch (error) {
         console.log(error.message)
